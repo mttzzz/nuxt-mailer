@@ -1,7 +1,7 @@
 {
   "name": "@mttzzz/nuxt-mailer",
-  "version": "0.2.0",
-  "description": "Nuxt 4 module: unified email sending via the mailer.pushka.biz SMTP gateway",
+  "version": "1.0.0",
+  "description": "Nuxt module (Nuxt 4.7+, Nitro v3 only): unified email sending via the mailer.pushka.biz SMTP gateway",
   "license": "MIT",
   "repository": "github:mttzzz/nuxt-mailer",
   "workspaces": [
@@ -46,15 +46,16 @@
     "test:types": "vue-tsc --noEmit"
   },
   "dependencies": {
-    "@nuxt/kit": "^4.4.5",
+    "@nuxt/kit": "^4.7.0",
     "nodemailer": "^10.6.0"
   },
   "devDependencies": {
     "@nuxt/module-builder": "^1.0.2",
-    "@nuxt/schema": "^4.4.5",
+    "@nuxt/schema": "^4.7.0",
+    "@nuxt/test-utils": "^4.4.0",
     "@types/node": "latest",
-    "nitropack": "^2.13.4",
-    "nuxt": "^4.4.5",
+    "nitro": "3.0.261103-rc",
+    "nuxt": "^4.7.0",
     "oxfmt": "^0.58.0",
     "oxlint": "^1.73.0",
     "oxlint-tsgolint": "^7.0.2004",
@@ -63,6 +64,6 @@
     "vue-tsc": "^3.3.5"
   },
   "peerDependencies": {
-    "nuxt": "^4.0.0"
+    "nuxt": ">=4.7.0"
   }
 }

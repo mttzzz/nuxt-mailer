@@ -1,5 +1,5 @@
-import { useRuntimeConfig } from "nitropack/runtime";
 import { createTransport } from "nodemailer";
+import { useRuntimeConfig } from "nuxt/server";
 let transport;
 function getTransport() {
   if (transport) {

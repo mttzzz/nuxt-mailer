@@ -41,10 +41,11 @@ async function gateway(script?: FakeSmtpScript): Promise<FakeSmtp> {
 }
 
 /* Транспорт sendMail живёт в переменной модуля, а порт поддельного gateway известен только в тесте: статический
-   импорт не годится — нужен свежий модуль (и свежий пул) на каждый тест. */
+   импорт не годится — нужен свежий модуль (и свежий пул) на каждый тест. Конфиг берёт настоящий `useRuntimeConfig` из
+   `nuxt/server`, подменён его источник — виртуальный модуль runtime-конфига сборки сервера. */
 async function loadSendMail(smtp: FakeSmtp): Promise<SendMail> {
   vi.resetModules()
-  vi.doMock('nitropack/runtime', () => ({
+  vi.doMock('nuxt/internal/server-runtime-config', () => ({
     useRuntimeConfig: () => ({ mailer: { host: '127.0.0.1', port: smtp.port } }),
   }))
   const { sendMail } = await import('../src/runtime/server/send-mail')

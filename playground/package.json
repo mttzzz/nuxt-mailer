@@ -1,5 +1,8 @@
 {
   "name": "nuxt-mailer-playground",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "nitro": "3.0.261103-rc"
+  }
 }
