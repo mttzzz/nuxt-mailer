@@ -1,7 +1,8 @@
-/* Явный импорт, а не '#imports': под compat 5 (Nuxt ≥ 4.6.2, nitroAutoImports: false) хелперы
-   nitropack в виртуальном '#imports' больше нет, и сборка падала бы на этом файле. */
-import { useRuntimeConfig } from 'nitropack/runtime'
 import { type SMTPPoolSentMessageInfo, type Transporter, createTransport } from 'nodemailer'
+/* `nuxt/server`, а не `#imports` и не `nitropack/runtime`: хелперов Nitro v2 в сборке Nitro v3 нет, а `nuxt/server` один
+   на любом сервере Nuxt. Конфиг читается без события (другой формы у `nuxt/server` нет): он общий на процесс, а транспорт
+   ниже создаётся один раз. */
+import { useRuntimeConfig } from 'nuxt/server'
 
 export interface MailerEmail {
   from: string
