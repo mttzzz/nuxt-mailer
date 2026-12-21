@@ -1,14 +1,5 @@
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "typescript",
-    "unicorn",
-    "oxc",
-    "import",
-    "node",
-    "promise",
-    "vue"
-  ],
+  "plugins": ["typescript", "unicorn", "oxc", "import", "node", "promise"],
   "options": {
     "denyWarnings": true,
     "typeAware": true,
@@ -101,12 +92,11 @@
     "unicorn/prefer-node-protocol": "error",
     "unicorn/numeric-separators-style": "off",
 
-    // ── Vue ──────────────────────────────────────────────────────────
-    "vue/define-props-destructuring": "off",
-
     // ── Pedantic — слишком шумные ────────────────────────────────────
     "no-inline-comments": "off",
     "no-warning-comments": "off",
+    // bun lint включает eslint(one-var) по умолчанию; оксилинт с этим конфигом его не запускал, стиль проекта — несколько const подряд.
+    "one-var": "off",
     "max-classes-per-file": "off",
     "typescript/strict-boolean-expressions": "off",
     "require-await": "off",
