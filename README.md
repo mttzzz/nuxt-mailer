@@ -1,3 +1,7 @@
+> **Архив. Заменён на [@mttzzz/nuxt-stack](https://github.com/mttzzz/nuxt-stack).** Новых версий не будет, выпущенные теги продолжают ставиться.
+>
+> `sendMail` → `createMailer(() => gatewayTransport(…))` из `@mttzzz/nuxt-stack/mail`. Автоимпорта там нет, настройки передаёт проект.
+
 # @mttzzz/nuxt-mailer
 
 Nuxt module (Nuxt 4.7+, Nitro v3 only): единый путь отправки email через SMTP-gateway `mailer.pushka.biz`.
